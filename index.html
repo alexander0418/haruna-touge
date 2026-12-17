@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="zh-Hant"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<link rel="icon" href="data:,">
 <title>秋名山下坡 — 山道甩尾</title>
 <style>
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
@@ -170,7 +171,7 @@ let CTRL_RAW=TRACKS[TRACK_KEY].ctrl;
 if(UPHILL)CTRL_RAW=[...CTRL_RAW].reverse();
 const CTRL=CTRL_RAW.map(p=>new THREE.Vector3(...p));
 const curve=new THREE.CatmullRomCurve3(CTRL,false,'catmullrom',.32);
-const SAMPLES=1400,ROAD_HALF=5.6,pts=[],tans=[],norms=[];
+const SAMPLES=1400,ROAD_HALF=8.4,pts=[],tans=[],norms=[];
 for(let i=0;i<=SAMPLES;i++){const u=i/SAMPLES,p=curve.getPointAt(u),t=curve.getTangentAt(u);t.y*=.55;t.normalize();
  pts.push(p);tans.push(t);norms.push(new THREE.Vector3(-t.z,0,t.x).normalize());}
 const TRACK_LEN=curve.getLength();
@@ -352,27 +353,23 @@ const blocks=[];for(let i=40;i<SAMPLES;i+=26){const p=pts[i],t=tans[i],n=norms[i
   boards.map(b=>({p:b.p.clone().add(new THREE.Vector3(0,-1.55,0))})));}
 const CARS=[
  {name:'AE86 TOFU',type:'豆腐店規格 • 熊貓配色',file:'kokori-tofu-car.glb',spd:3,acc:4,drift:5,max:46,accel:18},
- {name:'AE86 SPRINTER',type:'輕量後驅 • 甩尾王',file:'blendswap-ae86.glb',spd:3,acc:3,drift:5,max:47,accel:17},
- {name:'EVO VI',type:'四驅渦輪 • 拉力規格',file:'mint-black-sports-car.glb',spd:5,acc:5,drift:3,max:54,accel:22},
- {name:'RX-7 FD',type:'轉子渦輪 • 寬體套件',file:'blendswap-rx7.glb',spd:5,acc:4,drift:4,max:55,accel:20},
- {name:'FAIRLADY Z 432R',type:'經典 Z • 1970',file:'blendswap-fairladyz.glb',spd:4,acc:4,drift:3,max:52,accel:19},
- {name:'2000GT',type:'傳奇 GT • 1967',file:'blendswap-2000gt.glb',spd:4,acc:3,drift:3,max:50,accel:17.5}];
-const RIVALS=[{name:'對手 阿凱',file:'blendswap-rx7.glb',pace:30.5},
-              {name:'對手 阿仁',file:'mint-gold-sports-car.glb',pace:29}];
+ {name:'RX-7 FD',type:'轉子渦輪 • 黃色寬體',file:'blendswap-rx7.glb',paint:0xffc400,spd:5,acc:4,drift:4,max:55,accel:20}];
+const RIVALS=[{name:'對手 阿凱',file:'blendswap-rx7.glb',paint:0xffc400,pace:30.5},
+              {name:'對手 阿仁',file:'kokori-tofu-car.glb',pace:29}];
 const loader=new GLTFLoader(),cache={};
+const _PARTS={"assets/cars/kokori-tofu-car.glb": 1, "assets/cars/blendswap-rx7.glb": 2, "assets/track/chevron-sign.glb": 1, "assets/track/tire-stack.glb": 1, "assets/track/cone.glb": 1, "assets/track/start-arch.glb": 1, "assets/track/checkered-flag.glb": 1, "assets/track/safety-barrier.glb": 1, "assets/audio/bgm-menu.ogg": 2, "assets/audio/bgm-race.ogg": 2, "assets/audio/skid.ogg": 1, "assets/audio/turbo.ogg": 1, "assets/audio/crash.ogg": 1, "assets/audio/rev.ogg": 1};
 const _b64cache={};
+async function _fetchTxt(u){for(let a=0;a<3;a++){try{const r=await fetch(u+'?v=3');if(r.ok)return await r.text()}catch(e){}await new Promise(r=>setTimeout(r,600*(a+1)))}throw new Error('asset missing '+u)}
 async function b64url(path,mime){if(_b64cache[path])return _b64cache[path];
- let t='';const r0=await fetch(path+'.b64.txt');
- if(r0.ok)t=await r0.text();
- else for(let i=1;;i++){const r=await fetch(path+'.b64.txt.part'+i);
-  if(!r.ok)break;t+=await r.text()}
- if(!t)throw new Error('asset missing '+path);
- const bin=atob(t.trim()),bytes=new Uint8Array(bin.length);
+ const n=_PARTS[path];if(!n)throw new Error('asset missing '+path);
+ let t='';if(n===1)t=await _fetchTxt(path+'.b64.txt');
+ else{const ps=await Promise.all(Array.from({length:n},(_,i)=>_fetchTxt(path+'.b64.part'+(i+1)+'.txt')));t=ps.join('')}
+ const bin=atob(t.replace(/\s/g,'')),bytes=new Uint8Array(bin.length);
  for(let i=0;i<bin.length;i++)bytes[i]=bin.charCodeAt(i);
- const url=URL.createObjectURL(new Blob([bytes],{type:mime}));
- _b64cache[path]=url;return url}
+ const url=URL.createObjectURL(new Blob([bytes],{type:mime}));_b64cache[path]=url;return url}
 async function loadGLB(path){return loader.loadAsync(await b64url(path,'model/gltf-binary'))}
-async function loadCar(file){if(cache[file])return cache[file].clone(true);
+
+async function loadCar(file,paint){const ck=file+(paint||'');if(cache[ck])return cache[ck].clone(true);
  const g=await loadGLB('assets/cars/'+file),m=g.scene;
  const box=new THREE.Box3().setFromObject(m),size=box.getSize(new THREE.Vector3());
  m.scale.setScalar(5.85/Math.max(size.x,size.z));
@@ -381,13 +378,22 @@ async function loadCar(file){if(cache[file])return cache[file].clone(true);
  m.traverse(o=>{if(o.isMesh){o.castShadow=true;o.receiveShadow=true;
   const mats=Array.isArray(o.material)?o.material:[o.material];
   for(const mt of mats){if(!mt||!mt.color)continue;
+   if(paint){const nm=(mt.name||'').toLowerCase();mt.transparent=false;mt.opacity=1;
+    if(/car paint|paintjob|^paint$/.test(nm)){mt.color.setHex(paint);mt.metalness=.35;mt.roughness=.28}
+    else if(/tire|black|ventilasi|line|logo|text/.test(nm)){mt.color.setHex(0x111318);mt.metalness=.1;mt.roughness=.85}
+    else if(/window|kaca|glass|transparan/.test(nm)){mt.color.setHex(0x0d1b2e);mt.metalness=.8;mt.roughness=.12}
+    else if(/wheel|brake silver|chrome|spion|knalpot/.test(nm)){mt.color.setHex(0xc9ced8);mt.metalness=.9;mt.roughness=.25}
+    else if(/brake red|rear lamp|small lamp/.test(nm)){mt.color.setHex(0x8f0f14);mt.emissive&&mt.emissive.setHex(0x550000)}
+    else if(/lamp|lampu|bulb|difuse/.test(nm)){mt.color.setHex(0xfff2cf);mt.emissive&&mt.emissive.setHex(0x665522)}
+    else if(mt.color.r>.92&&mt.color.g>.92&&mt.color.b>.92){mt.color.setHex(paint);mt.metalness=.35;mt.roughness=.3}
+    mt.envMapIntensity=1.1;continue}
    const c=mt.color,lum=c.r*.3+c.g*.59+c.b*.11;
    if(mt.transparent||lum<.045){mt.metalness=Math.max(mt.metalness||0,.85);
     mt.roughness=Math.min(mt.roughness??.4,.16);mt.envMapIntensity=1.7}
    else{mt.metalness=Math.max(mt.metalness||0,.55);
     mt.roughness=Math.min(mt.roughness??.5,.34);mt.envMapIntensity=1.35}}}});
  addAeroKit(wrap);
- cache[file]=wrap;return wrap.clone(true)}
+ cache[ck]=wrap;return wrap.clone(true)}
 function addAeroKit(wrap){
  const carbon=new THREE.MeshStandardMaterial({color:0x14161c,metalness:.65,roughness:.32,envMapIntensity:1.4});
  const chrome=new THREE.MeshStandardMaterial({color:0xd7dde8,metalness:.95,roughness:.18,envMapIntensity:1.8});
@@ -460,11 +466,10 @@ function applyWeather(w){weather=w;gripFac=w==='clear'?1:w==='wet'?.74:.55;
  beam.material.opacity=w==='clear'?.065:.12;
  beamPool.material.opacity=w==='clear'?.17:.34}
 const AU={};let audioOn=false;
-async function initAudio(){if(audioOn)return;audioOn=true;
+function initAudio(){if(audioOn)return;audioOn=true;
  for(const[k,f,v,loop]of[['menu','bgm-menu',.32,1],['race','bgm-race',.3,1],['skid','skid',0,1],['turbo','turbo',.7,0],['crash','crash',.6,0],['rev','rev',.7,0]]){
-  const a=new Audio();a.loop=!!loop;a.volume=v;AU[k]=a;
-  b64url('assets/audio/'+f+'.ogg','audio/ogg').then(u=>{a.src=u;
-   if(k==='menu'&&state==='select')a.play().catch(()=>{})}).catch(()=>{})}}
+  const a=new Audio();a.loop=!!loop;a.volume=v;AU[k]=a;b64url('assets/audio/'+f+'.ogg','audio/ogg').then(u=>{a.src=u;if(k==='menu'&&state==='select')a.play().catch(()=>{})}).catch(()=>{});}
+ if(state==='select')AU.menu.play().catch(()=>{})}
 addEventListener('pointerdown',initAudio);addEventListener('keydown',initAudio);
 let state='loading',sel=0,autoThrottle=true,mode='vs',aiLevel='normal',weather='clear',trans='AT',gear=1,gripFac=1;
 const LEVELS={easy:{pace:.70,brake:.78,resp:.42,rubber:.085,apex:0,wander:1.5,mistake:1},normal:{pace:1.0,brake:.52,resp:.85,rubber:.05,apex:.45,wander:.55,mistake:0},hard:{pace:1.30,brake:.26,resp:1.7,rubber:.022,apex:1,wander:.06,mistake:0}};
@@ -502,7 +507,7 @@ CARS.forEach((c,i)=>{const d=document.createElement('div');d.className='card'+(i
  ['速度','加速','甩尾'].map((k,j)=>`<div class="stat">${k}<i><b style="width:${[c.spd,c.acc,c.drift][j]*20}%"></b></i></div>`).join('');
  d.onclick=()=>selectCar(i);carsEl.appendChild(d)});
 async function selectCar(i){sel=i;[...carsEl.children].forEach((el,j)=>el.classList.toggle('sel',j===i));
- const mesh=await loadCar(CARS[i].file);
+ const mesh=await loadCar(CARS[i].file,CARS[i].paint);
  if(playerMesh)scene.remove(playerMesh);playerMesh=mesh;scene.add(playerMesh);placeAtStart()}
 function placeAtStart(){frameAt(20,_f);P.pos.copy(_f.p).addScaledVector(_f.n,-2.1);P.pos.y=_f.p.y;
  P.heading=Math.atan2(_f.t.x,_f.t.z);P.vel.set(0,0,0);P.idx=20;P.prog=0;P.charge=0;P.boost=0;P.drifting=false;
@@ -557,7 +562,7 @@ function stepPlayer(dt){const inp=input(),car=CARS[sel];
   if(P.charge>22){P.boost=.55+P.charge/100*1.5;pop('BOOST!');if(AU.turbo){AU.turbo.currentTime=0;AU.turbo.play().catch(()=>{})}}
   P.charge=0}
  const speedFac=Math.min(Math.abs(vf)/26,1);
- const yaw=P.steer*(.5+speedFac*1.05)*(P.drifting?1.75:1)*(vf<-0.5?-1:1)*(car.drift/4.2);
+ const yaw=-P.steer*(.5+speedFac*1.05)*(P.drifting?1.75:1)*(vf<-0.5?-1:1)*(car.drift/4.2);
  P.heading+=yaw*dt*Math.min(1,Math.abs(vf)/7+.15);
  const nf=new THREE.Vector3(Math.sin(P.heading),0,Math.cos(P.heading));
  const nr=new THREE.Vector3(nf.z,0,-nf.x);
@@ -607,8 +612,8 @@ function stepAI(dt){const L=LEVELS[aiLevel];for(const a of AI){if(a.finished)con
  a.speed+=(target-a.speed)*Math.min(1,dt*L.resp);
  a.u+=a.speed*dt/TRACK_LEN;
  const cross=here.z*ahead.x-here.x*ahead.z;
- const apexLat=THREE.MathUtils.clamp(cross*22,-2.75,2.75);
- const wantLat=L.apex*apexLat+(1-L.apex)*Math.sin(raceTime*.5+a.pace)*2.2;
+ const apexLat=THREE.MathUtils.clamp(cross*30,-4.4,4.4);
+ const wantLat=L.apex*apexLat+(1-L.apex)*Math.sin(raceTime*.5+a.pace)*3.4;
  a.lat+=(wantLat-a.lat)*Math.min(1,dt*(0.7+L.apex*2.2));
  a.lat+=Math.sin(raceTime*1.7+a.pace*3)*dt*L.wander;
  a.lat=THREE.MathUtils.clamp(a.lat,-3.05,3.05);
@@ -692,10 +697,10 @@ optGroup('天氣',[['clear','晴夜'],['wet','濕地'],['rain','雨天']],'clear
 optGroup('變速箱',[['AT','自排'],['MT','手排 Q/E']],'AT',v=>{trans=v;gear=1;$('gear').textContent=v==='AT'?'AT':'MT 1'});
 (async()=>{let done=0;const total=CARS.length+RIVALS.length+1;
  const tick=()=>{$('loadfill').style.width=(++done/total*100)+'%'}; 
- for(const c of CARS){await loadCar(c.file);tick()}
- for(const r of RIVALS){r.mesh=await loadCar(r.file);scene.add(r.mesh);tick()}
+ for(const c of CARS){await loadCar(c.file,c.paint);tick()}
+ for(const r of RIVALS){r.mesh=await loadCar(r.file,r.paint);scene.add(r.mesh);tick()}
  await props();tick();
- await selectCar(0);placeAtStart();state='select';
+ await selectCar(Math.min(CARS.length-1,Math.max(0,+params.get('car')||0)));placeAtStart();state='select';
  $('loading').style.display='none';window.__ready=true;
  if(SHOT==='drift'||SHOT==='mobile'){
   await startRace();state='race';$('count').style.display='none';
@@ -755,7 +760,7 @@ optGroup('變速箱',[['AT','自排'],['MT','手排 Q/E']],'AT',v=>{trans=v;gear
   for(let k=0;k<60*22;k++){const ahead=pts[Math.min(SAMPLES,P.idx+46)];
    const want=Math.atan2(ahead.x-P.pos.x,ahead.z-P.pos.z);
    let diff=want-P.heading;while(diff>Math.PI)diff-=2*Math.PI;while(diff<-Math.PI)diff+=2*Math.PI;
-   keys.KeyD=diff>.06;keys.KeyA=diff<-.06;keys.ShiftLeft=Math.abs(diff)>.55;
+   keys.KeyA=diff>.06;keys.KeyD=diff<-.06;keys.ShiftLeft=Math.abs(diff)>.55;
    stepPlayer(1/60);stepAI(1/60);raceTime+=1/60}
   document.body.dataset.autotest=JSON.stringify({state,prog:+P.prog.toFixed(4),
    idx:P.idx,speed:+P.vel.length().toFixed(1),aiProg:AI.map(a=>+a.u.toFixed(4)),

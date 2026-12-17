@@ -25,3 +25,8 @@ SFX: Vehicles & Engines SFX (free sampler) by SynthForge - https://synthforge-sf
 V2 visual upgrade: all new environment/lighting work is procedural and original to this project (canvas-generated asphalt/rock/gravel/chevron textures, gradient sky shader, instanced forest/rocks/grass, lamp/headlight/taillight glow sprites, town-light points, aero kit geometry). No new third-party assets added in V2.
 
 UI font: system font stack (Noto Sans CJK TC / PingFang TC / Microsoft JhengHei), no embedded font file; heavy italic gradient stroke effects are CSS.
+
+V3 car lineup (Initial D-era models only, qualified after screenshot check):
+- Kept: AE86 TOFU (Kokori CC0, unchanged) and RX-7 FD (BlendSwap CC-BY, material colors restored in code: yellow paint, dark glass, black tires - the converted GLB had lost its Cycles material colors and rendered white).
+- Removed: AE86 Sprinter (broken geometry), EVO VI placeholder, Fairlady Z, 2000GT, mint generic sports cars.
+- Not found as free-license downloadable same-model 3D without login/payment: RX-7 FC, Skyline GT-R R32, Silvia S13/S14, Lancer Evolution III-VI, Impreza WRX STI, Civic EG6, MR2 SW20, Altezza, Roadster MX-5. Searched itch.io / BlendSwap / web 2026-12-18; itch JDM packs found were paid, Sketchfab CC-BY models require login download. Not hard-grabbed, no white models used as filler.
