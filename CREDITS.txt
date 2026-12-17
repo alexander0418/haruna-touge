@@ -1,0 +1,27 @@
+秋名山下坡 (AKINA DOWNHILL) - CREDITS
+Original game code, track, UI and layout made for this project. No assets, code, music or text copied from any other game. No anime logos, characters or artwork used; car model names are model-code references only.
+
+Engine: Three.js (MIT License) - https://threejs.org
+
+Player cars (same-model JDM lineup, previously downloaded licensed assets):
+- AE86 Sprinter: "Corolla AE86 Revised" by RajChovhan - BlendSwap - CC-BY (attribution required, given here)
+- RX-7 FD Veilside: "RX7 Veilside" by riccosutan - BlendSwap - CC-BY
+- Fairlady Z 432R: "1970 Nissan FairladyZ 432R" by PandaPaw - BlendSwap - CC-BY
+- 2000GT: "Toyota 2000GT" by RajChovhan - BlendSwap - CC-BY
+- Tofu AE86: Anime-Style Tofu Car by Kokori - https://kokori-studio.itch.io/anime-style-tofu-car - CC0 1.0
+Models converted from .blend to GLB, decimated and texture-resized for web performance (done in the earlier Akina project).
+Rival cars: Black Sports Car / Gold Sports Car - mint.gg - CC0 1.0
+EVO VI card: no licensed same-model 3D asset on hand; the in-game model is a generic CC0 sports car (mint.gg Black Sports Car) as a placeholder with AWD rally-spec stats - NOT a real Lancer Evolution model. Replace when a licensed EVO VI model is sourced.
+Not included: Skyline GT-R R32, RX-7 FC, Silvia S13, Civic EG6, Impreza WRX - no previously-downloaded licensed model on hand and no verified free-license source fetched in this build; not hard-grabbed.
+
+Track props GLB: Kart Racing Track Kit by OP Studios (yelkarasi) - https://yelkarasi.itch.io/kart-racing-track-kit-free-low-poly - free for personal/commercial games, no resale/redistribution of the files themselves. Used: start/finish arch, turn chevron sign, tire stack.
+Track props GLB: Racing Kit (Free) by JohnisKing / GameShipKit - https://johnisking.itch.io/racing-kit-free - free for personal/commercial games, do not resell/re-share the files themselves. Used: cone, checkered flag.
+
+Drift feel: slippery arcade tuning concept adapted from the earlier Akina build, whose drift physics were fused from REDLINE PURSUIT by haruka_apps (MIT, full text in LICENSE-redline-mit.txt). Lateral grip decay / low drift grip / momentum return, retuned for hairpins.
+
+BGM: Synthwave & Retrowave Music Pack by Janevo - https://janevo.itch.io/synthwave-retrowave-music-pack - free for personal/commercial games, credit not required ("Music by Janevo"). Note: tracks registered with YouTube Content ID; gameplay videos may get an automatic claim (not a strike).
+SFX: Vehicles & Engines SFX (free sampler) by SynthForge - https://synthforge-sfx.itch.io/vehicles-engines-sfx-free - royalty-free commercial/non-commercial use, no attribution required, do not resell as a pack.
+
+V2 visual upgrade: all new environment/lighting work is procedural and original to this project (canvas-generated asphalt/rock/gravel/chevron textures, gradient sky shader, instanced forest/rocks/grass, lamp/headlight/taillight glow sprites, town-light points, aero kit geometry). No new third-party assets added in V2.
+
+UI font: system font stack (Noto Sans CJK TC / PingFang TC / Microsoft JhengHei), no embedded font file; heavy italic gradient stroke effects are CSS.
