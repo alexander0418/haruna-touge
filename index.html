@@ -42,7 +42,7 @@ button:disabled{opacity:.38}
 #hudSpeed{right:18px;bottom:16px;font-size:52px;text-align:right}
 #hudSpeed small{font-size:19px}
 #hudMsg{top:20%;width:100%;text-align:center;font-size:min(11vw,64px)}
-#gapWrap{top:14px;left:50%;transform:translateX(-50%);width:min(70vw,460px);text-align:center;font-size:23px}
+#gapWrap{top:14px;left:50%;transform:translateX(-50%);width:min(52vw,460px);text-align:center;font-size:23px;white-space:nowrap}
 #gapBarWrap{height:14px;border:2px solid #fff;border-radius:8px;background:rgba(0,0,0,.55);overflow:hidden;margin-top:4px}
 #gapBar{height:100%;width:50%;background:linear-gradient(90deg,#22d3ee,#a3e635)}
 #boostWrap{left:16px;bottom:18px;width:190px;font-size:15px}
@@ -54,13 +54,21 @@ button:disabled{opacity:.38}
 #resultText{font-size:23px;font-weight:900;line-height:1.7;text-shadow:2px 2px 0 #000}
 #touch{position:fixed;inset:auto 0 0 0;z-index:16;display:none;justify-content:space-between;padding:0 12px 86px;pointer-events:none}
 .tgroup{display:flex;gap:12px;pointer-events:auto}
-.tbtn{width:72px;height:72px;border-radius:50%;font-size:26px;background:rgba(16,28,66,.72);border:2px solid rgba(255,255,255,.75)}
-.tbtn:active{background:rgba(255,120,0,.85)}
+.tbtn{width:72px;height:72px;border-radius:50%;background:rgba(16,28,66,.72);border:2px solid rgba(255,255,255,.75);display:grid;place-items:center;pointer-events:auto;cursor:pointer}
+.tbtn svg{width:38px;height:38px;pointer-events:none!important;display:block}
+.tbtn:active,.tbtn.pressed{background:rgba(255,120,0,.9);transform:scale(.96)}
 #toast{position:fixed;top:14px;left:50%;transform:translateX(-50%);z-index:80;display:none;max-width:92vw;text-align:center;background:rgba(120,20,10,.92);border:2px solid #ffb020;border-radius:12px;padding:10px 18px;font-weight:900;font-size:16px;text-shadow:1px 1px 0 #000;pointer-events:none}
 #hint{position:fixed;left:0;right:0;bottom:5px;text-align:center;font-size:13px;font-weight:700;opacity:.85;z-index:21;text-shadow:1px 1px 0 #000;pointer-events:none}
 @media(max-width:640px){.label{min-width:70px;font-size:15px}button{font-size:15px;padding:7px 10px}
  #carRow{grid-template-columns:repeat(4,1fr)}.carCard{min-width:0;padding:6px 2px}.carCard .nm{font-size:15px}.carCard .sp{font-size:10px}
  #hudSpeed{font-size:38px;bottom:170px}#boostWrap{bottom:170px}#minimap{width:86px;height:86px}}
+@media(max-width:640px) and (orientation:portrait){
+ #hudTime{top:10px;left:12px;font-size:25px}#hudPos{top:42px;left:12px;font-size:16px}
+ #gapWrap{top:72px;left:12px;transform:none;width:calc(100vw - 118px);text-align:left;font-size:17px}
+ #gapBarWrap{height:10px}#minimap{top:10px;right:10px;width:78px;height:78px}
+ #hudMsg{top:23%}#boostWrap{left:12px;bottom:178px;width:148px}
+ #hudSpeed{right:14px;bottom:170px;font-size:36px}#hint{display:none}
+ #touch{padding:0 10px 42px}.tgroup{gap:8px}.tbtn{width:68px;height:68px}}
 @media(max-height:500px){#menu{padding:6px 14px}#menuTop h1{font-size:34px}#courseLine{font-size:19px}
  #panel{gap:4px;padding:6px}button{padding:5px 12px;font-size:15px}.carCard{padding:3px 2px}
  .carCard .nm{font-size:15px}.carCard .sp{font-size:10px}#startBtn{font-size:22px;padding:6px 40px}}
@@ -86,8 +94,7 @@ button:disabled{opacity:.38}
  <div class="hudBox" id="boostWrap">甩尾集氣<div id="boostBarWrap"><div id="boostBar"></div></div></div>
  <div class="hudBox" id="hudSpeed">0<small> km/h</small></div>
 </div>
-<div id="touch"><div class="tgroup"><button class="tbtn" id="tLeft">◀</button><button class="tbtn" id="tRight">▶</button></div>
-<div class="tgroup"><button class="tbtn" id="tBrake">煞</button><button class="tbtn" id="tDrift">甩</button><button class="tbtn" id="tGas">油</button></div></div>
+<div id="touch"><div class="tgroup"><div class="tbtn" id="tLeft" role="button" aria-label="左轉"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M32 8 14 24l18 16z" fill="#fff"/></svg></div><div class="tbtn" id="tRight" role="button" aria-label="右轉"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M16 8l18 16-18 16z" fill="#fff"/></svg></div></div><div class="tgroup"><div class="tbtn" id="tBrake" role="button" aria-label="煞車"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M15 7h18l8 8v18l-8 8H15l-8-8V15z" fill="none" stroke="#fff" stroke-width="4"/><path d="M17 17v14M24 17v14M31 17v14" stroke="#fff" stroke-width="4" stroke-linecap="round"/></svg></div><div class="tbtn" id="tDrift" role="button" aria-label="甩尾"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M8 34c10 2 22-2 27-14" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round"/><path d="M27 12l9 6-11 3z" fill="#fff"/><path d="M10 41h18M7 27h12" stroke="#ffd94d" stroke-width="4" stroke-linecap="round"/></svg></div><div class="tbtn" id="tGas" role="button" aria-label="油門"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M27 4 11 27h11l-4 17 19-25H25z" fill="#ffd94d" stroke="#fff" stroke-width="2" stroke-linejoin="round"/></svg></div></div></div>
 <div id="result"><h1 class="big" id="resultTitle">完賽</h1><div id="resultText"></div><button id="againBtn" style="font-size:26px;padding:12px 42px">回選單</button></div>
 <div id="toast"></div>
 <div id="hint">方向鍵/WASD 駕駛　空白鍵甩尾　T 自動油門　R 重置</div>
@@ -654,9 +661,11 @@ addEventListener('keydown',e=>{keys[e.code]=true;if(e.code==='Space')e.preventDe
 addEventListener('keyup',e=>keys[e.code]=false);
 const touch={left:0,right:0,gas:0,brake:0,drift:0};
 for(const[id,k]of[['tLeft','left'],['tRight','right'],['tGas','gas'],['tBrake','brake'],['tDrift','drift']]){
- const el=$(id);const on=e=>{e.preventDefault();touch[k]=1;},off=e=>{e.preventDefault();touch[k]=0;};
+ const el=$(id);const on=e=>{e.preventDefault();touch[k]=1;el.classList.add('pressed');try{el.setPointerCapture(e.pointerId)}catch(_){}},off=e=>{e.preventDefault();touch[k]=0;el.classList.remove('pressed');};
  el.addEventListener('pointerdown',on);el.addEventListener('pointerup',off);
- el.addEventListener('pointerleave',off);el.addEventListener('pointercancel',off);}
+ el.addEventListener('pointerleave',off);el.addEventListener('pointercancel',off);
+ el.addEventListener('touchstart',on,{passive:false});el.addEventListener('touchend',off,{passive:false});
+ el.addEventListener('touchcancel',off,{passive:false});el.addEventListener('contextmenu',e=>e.preventDefault(),{passive:false});}
 function input(){
  const left=(keys.ArrowLeft||keys.KeyA||touch.left)?1:0,right=(keys.ArrowRight||keys.KeyD||touch.right)?1:0;
  return{steer:right-left, // 右鍵=+1 往右，左鍵=-1 往左
