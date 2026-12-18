@@ -50,9 +50,9 @@ button:disabled{opacity:.38}
 #boostBar{height:100%;width:0%;background:linear-gradient(90deg,#facc15,#ff5e00)}
 #minimap{position:absolute;right:14px;top:12px;width:118px;height:118px;background:rgba(4,8,24,.55);border:2px solid rgba(255,255,255,.5);border-radius:12px}
 #restartBtn{position:absolute;right:14px;top:140px;z-index:17;display:flex;align-items:center;gap:7px;pointer-events:auto;cursor:pointer;
- padding:10px 16px;border-radius:999px;background:linear-gradient(180deg,rgba(255,176,32,.95),rgba(240,100,0,.95));border:2px solid #ffe08a;
- font-size:19px;font-weight:900;font-style:italic;color:#fff;text-shadow:1px 1px 0 #7a2d00;box-shadow:0 3px 0 #000,0 0 16px rgba(255,140,0,.45)}
-#restartBtn svg{width:22px;height:22px;pointer-events:none!important;display:block}
+ padding:14px 24px;border-radius:999px;background:linear-gradient(180deg,rgba(255,176,32,.95),rgba(240,100,0,.95));border:2px solid #ffe08a;
+ font-size:23px;font-weight:900;font-style:italic;color:#fff;text-shadow:1px 1px 0 #7a2d00;box-shadow:0 3px 0 #000,0 0 16px rgba(255,140,0,.45)}
+#restartBtn svg{width:30px;height:30px;pointer-events:none!important;display:block}
 #restartBtn span{pointer-events:none!important}
 #restartBtn.pressed{transform:scale(.95);filter:brightness(1.2)}
 #result{position:fixed;inset:0;z-index:30;display:none;flex-direction:column;align-items:center;justify-content:center;gap:16px;background:rgba(3,5,16,.78);text-align:center;padding:20px}
@@ -60,8 +60,8 @@ button:disabled{opacity:.38}
 #resultText{font-size:23px;font-weight:900;line-height:1.7;text-shadow:2px 2px 0 #000}
 #touch{position:fixed;inset:auto 0 0 0;z-index:16;display:none;justify-content:space-between;padding:0 12px 86px;pointer-events:none}
 .tgroup{display:flex;gap:12px;pointer-events:auto}
-.tbtn{width:72px;height:72px;border-radius:50%;background:rgba(16,28,66,.72);border:2px solid rgba(255,255,255,.75);display:grid;place-items:center;pointer-events:auto;cursor:pointer}
-.tbtn svg{width:38px;height:38px;pointer-events:none!important;display:block}
+.tbtn{width:92px;height:92px;border-radius:50%;background:rgba(16,28,66,.72);border:2px solid rgba(255,255,255,.75);display:grid;place-items:center;pointer-events:auto;cursor:pointer}
+.tbtn svg{width:50px;height:50px;pointer-events:none!important;display:block}
 .tbtn.pressed{background:rgba(255,120,0,.9);transform:scale(.96)}
 #toast{position:fixed;top:14px;left:50%;transform:translateX(-50%);z-index:80;display:none;max-width:92vw;text-align:center;background:rgba(120,20,10,.92);border:2px solid #ffb020;border-radius:12px;padding:10px 18px;font-weight:900;font-size:16px;text-shadow:1px 1px 0 #000;pointer-events:none}
 #speedFx{position:fixed;inset:0;z-index:14;pointer-events:none;opacity:0;background:radial-gradient(ellipse at center,transparent 52%,rgba(0,0,10,.55) 88%,rgba(0,0,20,.9) 100%)}
@@ -73,10 +73,10 @@ button:disabled{opacity:.38}
  #hudTime{top:10px;left:12px;font-size:25px}#hudPos{top:42px;left:12px;font-size:16px}
  #gapWrap{top:72px;left:12px;transform:none;width:calc(100vw - 118px);text-align:left;font-size:17px}
  #gapBarWrap{height:10px}#minimap{top:10px;right:10px;width:78px;height:78px}
- #restartBtn{top:96px;right:10px;padding:9px 14px;font-size:17px}
- #hudMsg{top:23%}#boostWrap{left:12px;bottom:178px;width:148px}
- #hudSpeed{right:14px;bottom:170px;font-size:36px}#hint{display:none}
- #touch{padding:0 10px 42px}.tgroup{gap:8px}.tbtn{width:68px;height:68px}}
+ #restartBtn{top:96px;right:10px;padding:13px 20px;font-size:21px}
+ #hudMsg{top:23%}#boostWrap{left:12px;bottom:200px;width:148px}
+ #hudSpeed{right:14px;bottom:196px;font-size:36px}#hint{display:none}
+ #touch{padding:0 8px 36px}.tgroup{gap:7px}.tbtn{width:18vw;height:18vw;max-width:84px;max-height:84px}.tbtn svg{width:46px;height:46px}}
 @media(max-height:500px){#menu{padding:6px 14px}#menuTop h1{font-size:34px}#courseLine{font-size:19px}
  #panel{gap:4px;padding:6px}button{padding:5px 12px;font-size:15px}.carCard{padding:3px 2px}
  .carCard .nm{font-size:15px}.carCard .sp{font-size:10px}#startBtn{font-size:22px;padding:6px 40px}}
@@ -105,7 +105,7 @@ button:disabled{opacity:.38}
  <div class="hudBox" id="hudSpeed">0<small> km/h</small></div>
 </div>
 <div id="touch"><div class="tgroup"><div class="tbtn" id="tLeft" role="button" aria-label="左轉"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M32 8 14 24l18 16z" fill="#fff"/></svg></div><div class="tbtn" id="tRight" role="button" aria-label="右轉"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M16 8l18 16-18 16z" fill="#fff"/></svg></div></div><div class="tgroup"><div class="tbtn" id="tBrake" role="button" aria-label="煞車"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M15 7h18l8 8v18l-8 8H15l-8-8V15z" fill="none" stroke="#fff" stroke-width="4"/><path d="M17 17v14M24 17v14M31 17v14" stroke="#fff" stroke-width="4" stroke-linecap="round"/></svg></div><div class="tbtn" id="tDrift" role="button" aria-label="甩尾"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M8 34c10 2 22-2 27-14" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round"/><path d="M27 12l9 6-11 3z" fill="#fff"/><path d="M10 41h18M7 27h12" stroke="#ffd94d" stroke-width="4" stroke-linecap="round"/></svg></div><div class="tbtn" id="tGas" role="button" aria-label="油門"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M27 4 11 27h11l-4 17 19-25H25z" fill="#ffd94d" stroke="#fff" stroke-width="2" stroke-linejoin="round"/></svg></div></div></div>
-<div id="result"><h1 class="big" id="resultTitle">完賽</h1><div id="resultText"></div><div style="display:flex;gap:14px;flex-wrap:wrap;justify-content:center"><button id="restartResultBtn" style="font-size:26px;padding:12px 42px;background:linear-gradient(180deg,#ffb020,#f06400);border-color:#ffe08a">再來一次</button><button id="againBtn" style="font-size:26px;padding:12px 42px">回選單</button></div></div>
+<div id="result"><h1 class="big" id="resultTitle">完賽</h1><div id="resultText"></div><div style="display:flex;gap:14px;flex-wrap:wrap;justify-content:center"><button id="restartResultBtn" style="font-size:30px;padding:16px 50px;background:linear-gradient(180deg,#ffb020,#f06400);border-color:#ffe08a">再來一次</button><button id="againBtn" style="font-size:30px;padding:16px 50px">回選單</button></div></div>
 <div id="speedFx"></div>
 <div id="toast"></div>
 <div id="hint">方向鍵/WASD 駕駛　空白鍵甩尾　T 自動油門　R 重置</div>
