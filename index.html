@@ -49,6 +49,12 @@ button:disabled{opacity:.38}
 #boostBarWrap{height:13px;border:2px solid #fff;border-radius:8px;background:rgba(0,0,0,.55);overflow:hidden}
 #boostBar{height:100%;width:0%;background:linear-gradient(90deg,#facc15,#ff5e00)}
 #minimap{position:absolute;right:14px;top:12px;width:118px;height:118px;background:rgba(4,8,24,.55);border:2px solid rgba(255,255,255,.5);border-radius:12px}
+#restartBtn{position:absolute;right:14px;top:140px;z-index:17;display:flex;align-items:center;gap:7px;pointer-events:auto;cursor:pointer;
+ padding:10px 16px;border-radius:999px;background:linear-gradient(180deg,rgba(255,176,32,.95),rgba(240,100,0,.95));border:2px solid #ffe08a;
+ font-size:19px;font-weight:900;font-style:italic;color:#fff;text-shadow:1px 1px 0 #7a2d00;box-shadow:0 3px 0 #000,0 0 16px rgba(255,140,0,.45)}
+#restartBtn svg{width:22px;height:22px;pointer-events:none!important;display:block}
+#restartBtn span{pointer-events:none!important}
+#restartBtn.pressed{transform:scale(.95);filter:brightness(1.2)}
 #result{position:fixed;inset:0;z-index:30;display:none;flex-direction:column;align-items:center;justify-content:center;gap:16px;background:rgba(3,5,16,.78);text-align:center;padding:20px}
 #result h1{font-size:min(13vw,76px)}
 #resultText{font-size:23px;font-weight:900;line-height:1.7;text-shadow:2px 2px 0 #000}
@@ -67,6 +73,7 @@ button:disabled{opacity:.38}
  #hudTime{top:10px;left:12px;font-size:25px}#hudPos{top:42px;left:12px;font-size:16px}
  #gapWrap{top:72px;left:12px;transform:none;width:calc(100vw - 118px);text-align:left;font-size:17px}
  #gapBarWrap{height:10px}#minimap{top:10px;right:10px;width:78px;height:78px}
+ #restartBtn{top:96px;right:10px;padding:9px 14px;font-size:17px}
  #hudMsg{top:23%}#boostWrap{left:12px;bottom:178px;width:148px}
  #hudSpeed{right:14px;bottom:170px;font-size:36px}#hint{display:none}
  #touch{padding:0 10px 42px}.tgroup{gap:8px}.tbtn{width:68px;height:68px}}
@@ -92,12 +99,13 @@ button:disabled{opacity:.38}
  <div class="hudBox" id="hudTime">0:00.00</div><div class="hudBox" id="hudPos"></div>
  <div class="hudBox" id="gapWrap" style="display:none"><span id="gapText"></span><div id="gapBarWrap"><div id="gapBar"></div></div></div>
  <canvas id="minimap" width="236" height="236"></canvas>
+ <div id="restartBtn" role="button" aria-label="重新開始"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M39 24a15 15 0 1 1-4.4-10.6" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round"/><path d="M40 5v11H29z" fill="#fff"/></svg><span>重新開始</span></div>
  <div class="hudBox" id="hudMsg"></div>
  <div class="hudBox" id="boostWrap">甩尾集氣<div id="boostBarWrap"><div id="boostBar"></div></div></div>
  <div class="hudBox" id="hudSpeed">0<small> km/h</small></div>
 </div>
 <div id="touch"><div class="tgroup"><div class="tbtn" id="tLeft" role="button" aria-label="左轉"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M32 8 14 24l18 16z" fill="#fff"/></svg></div><div class="tbtn" id="tRight" role="button" aria-label="右轉"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M16 8l18 16-18 16z" fill="#fff"/></svg></div></div><div class="tgroup"><div class="tbtn" id="tBrake" role="button" aria-label="煞車"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M15 7h18l8 8v18l-8 8H15l-8-8V15z" fill="none" stroke="#fff" stroke-width="4"/><path d="M17 17v14M24 17v14M31 17v14" stroke="#fff" stroke-width="4" stroke-linecap="round"/></svg></div><div class="tbtn" id="tDrift" role="button" aria-label="甩尾"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M8 34c10 2 22-2 27-14" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round"/><path d="M27 12l9 6-11 3z" fill="#fff"/><path d="M10 41h18M7 27h12" stroke="#ffd94d" stroke-width="4" stroke-linecap="round"/></svg></div><div class="tbtn" id="tGas" role="button" aria-label="油門"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M27 4 11 27h11l-4 17 19-25H25z" fill="#ffd94d" stroke="#fff" stroke-width="2" stroke-linejoin="round"/></svg></div></div></div>
-<div id="result"><h1 class="big" id="resultTitle">完賽</h1><div id="resultText"></div><button id="againBtn" style="font-size:26px;padding:12px 42px">回選單</button></div>
+<div id="result"><h1 class="big" id="resultTitle">完賽</h1><div id="resultText"></div><div style="display:flex;gap:14px;flex-wrap:wrap;justify-content:center"><button id="restartResultBtn" style="font-size:26px;padding:12px 42px;background:linear-gradient(180deg,#ffb020,#f06400);border-color:#ffe08a">再來一次</button><button id="againBtn" style="font-size:26px;padding:12px 42px">回選單</button></div></div>
 <div id="speedFx"></div>
 <div id="toast"></div>
 <div id="hint">方向鍵/WASD 駕駛　空白鍵甩尾　T 自動油門　R 重置</div>
@@ -1021,7 +1029,6 @@ async function startRace(){
  buildTrack(COURSES[sel.course]);setRain(sel.wx==='rain');
  if(menuCarMesh){scene.remove(menuCarMesh);menuCarMesh=null;menuSceneKey='';}
  for(const r of[player,...rivals])if(r)scene.remove(r.mesh);
- const dir=sel.dir==='down'?1:-1,startIdx=dir>0?8:track.N-8;
  const car=CARS[sel.car];
  player=new Racer(await loadCarModelSafe(car),car,true);
  rivals=[];
@@ -1030,26 +1037,48 @@ async function startRace(){
  for(let i=0;i<nRival;i++){const rc=rivalCars[i%rivalCars.length]||car;
   const r=new Racer(await loadCarModelSafe(rc),rc,false,car);rivals.push(r);scene.add(r.mesh);}
  scene.add(player.mesh);
- if(sel.mode==='chase'){
-  player.placeAt(startIdx,0);
-  // 對手在前方110m（原55m拉兩倍）
-  let aiIdx=startIdx;const targetDist=track.samples[startIdx].dist+dir*110;
-  while(aiIdx>0&&aiIdx<track.N&&((track.samples[aiIdx].dist-targetDist)*dir<0))aiIdx+=dir;
-  rivals[0].placeAt(aiIdx,0);
-  rivals[0].aiSpeed=0; // 公平起步：同車同性能，差距靠技術跑出來
- }else{
-  player.placeAt(startIdx,-2.6);
-  rivals.forEach((r,i)=>{r.placeAt(startIdx+dir*(i+1)*7,i%2?2.6:-2.6);
-   r.aiSpeed=0;});
- }
- raceTime=0;leadHold=0;countdown=3.2;state='countdown';
- {const f=new THREE.Vector3(Math.sin(player.heading),0,Math.cos(player.heading));
-  camPos.copy(player.pos).addScaledVector(f,-9.5);camPos.y=player.pos.y+3.1;camera.position.copy(camPos);}
+ placeRacersAtStart();
  $('menu').style.display='none';$('result').style.display='none';
  $('hud').style.display='block';
  $('touch').style.display=matchMedia('(pointer:coarse)').matches?'flex':'none';
  $('gapWrap').style.display=sel.mode==='chase'?'block':'none';
  drawMinimapBase();
+}
+// 所有車回起點＋狀態歸零（開賽與重新開始共用，計時賽/競速/後追都適用）
+function placeRacersAtStart(){
+ const dir=sel.dir==='down'?1:-1,startIdx=dir>0?8:track.N-8;
+ const resetState=r=>{r.vel.set(0,0,0);r.finished=false;r.finishTime=0;r.boost=0;r.boosting=0;
+  r.drifting=false;r.steerCur=0;r.aiOffset=0;r.aiSpeed=0;r.mistakeT=0;r.aiCharge=0;
+  r.aiBoostT=0;r.aiBoostDelay=-1;r.aiLastAccel=0;r.smokeT=0;};
+ if(sel.mode==='chase'&&rivals[0]){
+  player.placeAt(startIdx,0);
+  // 對手在前方110m（原55m拉兩倍）
+  let aiIdx=startIdx;const targetDist=track.samples[startIdx].dist+dir*110;
+  while(aiIdx>0&&aiIdx<track.N&&((track.samples[aiIdx].dist-targetDist)*dir<0))aiIdx+=dir;
+  rivals[0].placeAt(aiIdx,0);
+ }else{
+  player.placeAt(sel.mode==='time'?startIdx:startIdx,sel.mode==='time'?0:-2.6);
+  rivals.forEach((r,i)=>{r.placeAt(startIdx+dir*(i+1)*7,i%2?2.6:-2.6);});
+ }
+ resetState(player);rivals.forEach(resetState); // 公平起步：同車同性能，差距靠技術跑出來
+ raceTime=0;leadHold=0;countdown=3.2;state='countdown';
+ const f=new THREE.Vector3(Math.sin(player.heading),0,Math.cos(player.heading));
+ camPos.copy(player.pos).addScaledVector(f,-9.5);camPos.y=player.pos.y+3.1;camera.position.copy(camPos);
+ camera.lookAt(player.pos.x+f.x*9,player.pos.y+1.15,player.pos.z+f.z*9);
+}
+// 比賽中重新開始：立即回起點、計時歸零、重新倒數（不重載模型/賽道，不卡）
+function restartRace(){
+ if(!player||!track||state==='menu'||state==='loading')return;
+ placeRacersAtStart();
+ physAcc=0;lastInfo=null;hudCache={};
+ $('result').style.display='none';$('menu').style.display='none';
+ $('hud').style.display='block';
+ $('touch').style.display=matchMedia('(pointer:coarse)').matches?'flex':'none';
+ $('gapWrap').style.display=sel.mode==='chase'?'block':'none';
+ setHudText('hudTime','0:00.00');setHudText('hudSpeed','0 km/h');setHudText('hudMsg','3');
+ setHudText('hudPos',sel.mode==='time'?'進度 0%':'');$('boostBar').style.width='0%';
+ if(sel.mode==='chase')setHudText('gapText','後追差距 110m');drawMinimap();
+ playSFX('rev',0.8);
 }
 function resetToTrack(){if(!player)return;player.placeAt(player.idx,0);}
 function endRace(title,text){
@@ -1059,6 +1088,14 @@ function endRace(title,text){
 }
 $('startBtn').onclick=startRace;
 $('againBtn').onclick=async()=>{$('result').style.display='none';$('menu').style.display='flex';state='menu';await refreshMenuScene();};
+$('restartResultBtn').onclick=restartRace;
+{const rb=$('restartBtn');let restartArmed=false;
+ const fire=e=>{e.preventDefault();e.stopPropagation();if(restartArmed)return;restartArmed=true;
+  rb.classList.add('pressed');restartRace();
+  setTimeout(()=>{restartArmed=false;rb.classList.remove('pressed');},350);};
+ rb.addEventListener('pointerdown',fire);
+ rb.addEventListener('touchstart',fire,{passive:false});
+ rb.addEventListener('contextmenu',e=>e.preventDefault(),{passive:false});}
 // 小地圖：底圖快取到offscreen，每次只貼圖+畫車點，不重描整條賽道
 let minimapPts=[],minimapBase=null;
 function drawMinimapBase(){const S=track.samples;let minX=1e9,maxX=-1e9,minZ=1e9,maxZ=-1e9;
@@ -1231,7 +1268,7 @@ setInterval(()=>{if(!window.__autopilot||state!=='race'||!player)return;
  while(dh>Math.PI)dh-=6.283;while(dh<-Math.PI)dh+=6.283;
  keys.ArrowLeft=dh>0.06;keys.ArrowRight=dh<-0.06;keys.Space=Math.abs(dh)>0.55;
 },50);
-window.__game={keys,scene,renderer,buildTrack,COURSES,get track(){return track},get state(){return state},get player(){return player},get rivals(){return rivals},sel,startRace,CARS,
+window.__game={keys,scene,renderer,buildTrack,COURSES,get track(){return track},get state(){return state},get player(){return player},get raceTime(){return raceTime},get countdown(){return countdown},get rivals(){return rivals},sel,startRace,restartRace,CARS,
  snapCamera(){if(!player)return;const f=new THREE.Vector3(Math.sin(player.heading),0,Math.cos(player.heading));
   camPos.copy(player.pos).addScaledVector(f,-9.2);camPos.y=player.pos.y+3.0;camera.position.copy(camPos);
   const look=player.pos.clone().addScaledVector(f,9);look.y=player.pos.y+1.15;camera.lookAt(look);},
