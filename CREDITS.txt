@@ -1,32 +1,45 @@
-秋名山下坡 (AKINA DOWNHILL) - CREDITS
-Original game code, track, UI and layout made for this project. No assets, code, music or text copied from any other game. No anime logos, characters or artwork used; car model names are model-code references only.
+秋名山下坡（重練版）素材授權 CREDITS
+====================================
 
-Engine: Three.js (MIT License) - https://threejs.org
+【車輛】
+- AE86 / RX-7 FC：IvOfficial，Poly Pizza，CC-BY 3.0
+  https://poly.pizza/m/ZEFWmOPSgh
+  https://poly.pizza/m/SnIoWlh7S2
+- 180SX（180MX）：Grzybek，Poly Pizza，CC-BY 3.0
+  https://poly.pizza/m/c7vlPQ8dlt
+- AE86 豆腐車 Anime-Style Tofu Car：Kokori，itch.io
+  自訂授權：個人/商用可，不可單獨轉售/轉散布模型本身，署名 appreciated（非 CC0）
+  https://kokori-studio.itch.io/anime-style-tofu-car
+- Toyota 2000GT：RajChovhan，BlendSwap，CC-BY（材質依材質名修色）
+- RX-7 FD / Impreza WRX / Silvia S14 / Silvia S15 / Skyline 房車 / Supra MK4 /
+  Civic EG / Lancer EVO / MR2 之替身車輛：mint.gg，CC0 1.0
+  （同型號本尊無合格免費模型，以同級 JDM 替身呈現，遊戲內不冒充本尊授權）
+  https://mint.gg/free-3d-models/
 
-Player cars (same-model JDM lineup, previously downloaded licensed assets):
-- AE86 Sprinter: "Corolla AE86 Revised" by RajChovhan - BlendSwap - CC-BY (attribution required, given here)
-- RX-7 FD Veilside: "RX7 Veilside" by riccosutan - BlendSwap - CC-BY
-- Fairlady Z 432R: "1970 Nissan FairladyZ 432R" by PandaPaw - BlendSwap - CC-BY
-- 2000GT: "Toyota 2000GT" by RajChovhan - BlendSwap - CC-BY
-- Tofu AE86: Anime-Style Tofu Car by Kokori - https://kokori-studio.itch.io/anime-style-tofu-car - CC0 1.0
-Models converted from .blend to GLB, decimated and texture-resized for web performance (done in the earlier Akina project).
-Rival cars: Black Sports Car / Gold Sports Car - mint.gg - CC0 1.0
-EVO VI card: no licensed same-model 3D asset on hand; the in-game model is a generic CC0 sports car (mint.gg Black Sports Car) as a placeholder with AWD rally-spec stats - NOT a real Lancer Evolution model. Replace when a licensed EVO VI model is sourced.
-Not included: Skyline GT-R R32, RX-7 FC, Silvia S13, Civic EG6, Impreza WRX - no previously-downloaded licensed model on hand and no verified free-license source fetched in this build; not hard-grabbed.
+【地圖 / 環境（全部網路現成免費授權資產）】
+- Poly Haven：4K PBR 貼圖（瀝青 aerial_asphalt_01、岩壁 rock_wall_02、
+  森林地面 forest_leaves_02/04、混凝土 concrete_wall_003 / concrete_floor_02、
+  鏽金屬 rusty_metal_02、雪地 snow_02、碎石路 gravel_road、苔蘚岩石 mossy_rock）、
+  HDRI 天空（evening_road_01 / kloppenheim_02 / kloofendal_misty_morning）、
+  模型（street_lamp_01 路燈、concrete_road_barrier 護欄、
+  modular_electricity_poles 電線桿、rock_moss_set_01 苔岩、fern_02 蕨類、
+  grass_medium_01 草叢）：CC0 1.0，https://polyhaven.com
+- mint.gg 建築 GLB：roadside-gas-station、
+  japanese-convenience-store、railway-tunnel-entrance、stone-arch-bridge：CC0 1.0
+  https://mint.gg/free-3d-models/
+- Kenney 自然/賽車/道路/郊區/商業/工業包（松樹、橡樹、灌木、招牌、廣告牌、
+  三角錐、方格旗、房屋、商店、倉庫、貨櫃等）：CC0 1.0，https://kenney.nl
+  （各包 License.txt 保留於資產資料夾）
 
-Track props GLB: Kart Racing Track Kit by OP Studios (yelkarasi) - https://yelkarasi.itch.io/kart-racing-track-kit-free-low-poly - free for personal/commercial games, no resale/redistribution of the files themselves. Used: start/finish arch, turn chevron sign, tire stack.
-Track props GLB: Racing Kit (Free) by JohnisKing / GameShipKit - https://johnisking.itch.io/racing-kit-free - free for personal/commercial games, do not resell/re-share the files themselves. Used: cone, checkered flag.
+【音樂 / 音效】
+- Darkness Road / Blossom Mountain：MintoDog，OpenGameArt，CC0 1.0
+- Hyper Ultra-Racing：cynicmusic，OpenGameArt，CC0 1.0
+- 車輛引擎/甩尾/碰撞音效：synthforge-sfx Vehicles & Engines free pack，
+  royalty-free 商用、免署名、不可轉售/再散布原始音檔
+  https://synthforge-sfx.itch.io/vehicles-engines-sfx-free
+- 選單/賽車 BGM 與基礎音效：Janevo synthwave 等免費素材（assets/audio/）
 
-Drift feel: slippery arcade tuning concept adapted from the earlier Akina build, whose drift physics were fused from REDLINE PURSUIT by haruka_apps (MIT, full text in LICENSE-redline-mit.txt). Lateral grip decay / low drift grip / momentum return, retuned for hairpins.
-
-BGM: Synthwave & Retrowave Music Pack by Janevo - https://janevo.itch.io/synthwave-retrowave-music-pack - free for personal/commercial games, credit not required ("Music by Janevo"). Note: tracks registered with YouTube Content ID; gameplay videos may get an automatic claim (not a strike).
-SFX: Vehicles & Engines SFX (free sampler) by SynthForge - https://synthforge-sfx.itch.io/vehicles-engines-sfx-free - royalty-free commercial/non-commercial use, no attribution required, do not resell as a pack.
-
-V2 visual upgrade: all new environment/lighting work is procedural and original to this project (canvas-generated asphalt/rock/gravel/chevron textures, gradient sky shader, instanced forest/rocks/grass, lamp/headlight/taillight glow sprites, town-light points, aero kit geometry). No new third-party assets added in V2.
-
-UI font: system font stack (Noto Sans CJK TC / PingFang TC / Microsoft JhengHei), no embedded font file; heavy italic gradient stroke effects are CSS.
-
-V3 car lineup (Initial D-era models only, qualified after screenshot check):
-- Kept: AE86 TOFU (Kokori CC0, unchanged) and RX-7 FD (BlendSwap CC-BY, material colors restored in code: yellow paint, dark glass, black tires - the converted GLB had lost its Cycles material colors and rendered white).
-- Removed: AE86 Sprinter (broken geometry), EVO VI placeholder, Fairlady Z, 2000GT, mint generic sports cars.
-- Not found as free-license downloadable same-model 3D without login/payment: RX-7 FC, Skyline GT-R R32, Silvia S13/S14, Lancer Evolution III-VI, Impreza WRX STI, Civic EG6, MR2 SW20, Altezza, Roadster MX-5. Searched itch.io / BlendSwap / web 2026-12-18; itch JDM packs found were paid, Sketchfab CC-BY models require login download. Not hard-grabbed, no white models used as filler.
+【程式】
+- Three.js：MIT License，https://threejs.org
+- 本遊戲為原創同玩法作品，不含頭文字D / TOUGE RUSH 的程式、美術、音樂或商標；
+  車名僅用型號代稱。
